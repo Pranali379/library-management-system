@@ -1,0 +1,134 @@
+# BookNest – Library Management System
+
+BookNest is a responsive library landing page built using React and Vite. It provides a clean interface for exploring books, browsing categories, and searching for books by title or author.
+
+## Live Demo
+_Add your deployed Vercel URL here._
+
+## Features
+
+- Responsive landing page design
+- Semantic HTML structure
+- Responsive layouts using CSS Flexbox and Grid
+- Book catalogue with book covers and details
+- Search books by title or author
+- Filter books by category
+- Clear filters functionality
+- Interactive navigation and category selection
+- Error handling with React Error Boundary
+- Error logging for debugging
+- Fallback display for unavailable book cover images
+- Accessible controls with ARIA labels and keyboard support
+
+## Technologies Used
+
+- React
+- JavaScript
+- Vite
+- CSS3
+- Lucide React
+- Vitest
+- React Testing Library
+- HTML5
+
+## Project Structure
+
+```text
+src/
+├── assets/
+├── components/
+│   ├── Navbar.jsx
+│   ├── Hero.jsx
+│   ├── BookCard.jsx
+│   ├── Categories.jsx
+│   ├── About.jsx
+│   ├── Footer.jsx
+│   └── ErrorBoundary.jsx
+├── data/
+│   └── books.js
+├── test/
+│   └── setup.js
+├── utils/
+│   ├── bookUtils.js
+│   ├── bookUtils.test.js
+│   └── errorHandler.js
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
+
+## Error Handling
+
+- React Error Boundary prevents component rendering errors from crashing the entire application.
+- Errors are logged in the browser console.
+- Invalid book data is handled safely.
+- Missing book cover images display a fallback.
+- Empty search results display a helpful message.
+
+## Testing
+
+Automated tests are written using Vitest.
+
+The tests cover:
+- Empty search results
+- Searching by book title
+- Searching by author
+- Category filtering
+- Combined search and category filtering
+- No matching books
+- Invalid book entries
+- Invalid catalogue input
+
+Run tests:
+
+```bash
+npm run test:run
+```
+
+## Design Decisions
+
+- Used a clean, book-inspired visual theme.
+- Used CSS Grid for the book catalogue.
+- Used Flexbox for responsive component layouts.
+- Maintained consistent spacing, typography, and colours.
+- Added responsive layouts for smaller screens.
+- Used semantic HTML and accessible labels for better usability.
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project:
+
+```bash
+cd library-management-system
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Future Improvements
+
+- User authentication
+- Book borrowing and return functionality
+- Admin dashboard
+- Database integration
+- Book availability tracking
+
+---
+
+Developed as part of a Web Development Internship Task.

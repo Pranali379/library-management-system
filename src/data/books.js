@@ -7,6 +7,8 @@ const books = [
     category: "Self Development",
     description: "Small changes that create remarkable results.",
     cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    status: "available",
+    dueDate: null,
   },
   {
     id: 2,
@@ -15,6 +17,8 @@ const books = [
     category: "Finance",
     description: "Timeless lessons on wealth and human behavior.",
     cover: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+    status: "issued",
+    dueDate: "2026-12-15",
   },
   {
     id: 3,
@@ -23,6 +27,8 @@ const books = [
     category: "Technology",
     description: "A handbook of agile software craftsmanship.",
     cover: "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
+    status: "available",
+    dueDate: null,
   },
   {
     id: 4,
@@ -31,6 +37,8 @@ const books = [
     category: "Fiction",
     description: "A journey of dreams, destiny and discovery.",
     cover: "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg",
+    status: "overdue",
+    dueDate: "2026-12-05",
   },
   {
     id: 5,
@@ -39,6 +47,8 @@ const books = [
     category: "Productivity",
     description: "Rules for focused success in a distracted world.",
     cover: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
+    status: "issued",
+    dueDate: "2026-12-18",
   },
   {
     id: 6,
@@ -47,6 +57,8 @@ const books = [
     category: "Lifestyle",
     description: "Discover the Japanese secret to a long and happy life.",
     cover: "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg",
+    status: "available",
+    dueDate: null,
   },
 ];
 

@@ -7,6 +7,7 @@ import Categories from "./components/Categories";
 import BookCard from "./components/BookCard";
 import About from "./components/About";
 import Footer from "./components/Footer";
+import Dashboard from "./components/Dashboard";
 
 import books from "./data/books";
 import { handleError } from "./utils/errorHandler";
@@ -65,9 +66,11 @@ function App() {
       <Navbar />
 
       <main>
-        <Hero />
+  <Hero />
 
-        <Categories onSelectCategory={handleCategorySelect} />
+  <Dashboard books={books} />
+
+  <Categories onSelectCategory={handleCategorySelect} />
 
         <section className="catalogue-section" id="books">
           <div className="section-heading">

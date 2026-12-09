@@ -132,3 +132,31 @@ npm run dev
 ---
 
 Developed as part of a Web Development Internship Task.
+
+
+## Day 5 – Interactive Library Dashboard
+
+### Features
+- Dynamic dashboard statistics.
+- Real-time book search by title and author.
+- Filtering by available, issued and overdue status.
+- Combined search and status filtering.
+- Responsive dashboard layout.
+- Error handling using try-catch.
+- Error logging using console.error().
+- Safe fallback values for invalid data.
+
+### Design Decisions
+- Used native JavaScript array methods such as filter().
+- Used reusable utility functions for dashboard calculations.
+- Used React state to manage interactive filters.
+- Used useMemo to optimize dashboard calculations.
+- Used responsive CSS Grid and Flexbox.
+- Avoided additional libraries for dashboard logic.
+
+### Testing
+- Tested dashboard statistics.
+- Tested title and author search.
+- Tested availability filters.
+- Tested combined filters.
+- Tested invalid input handling using Vitest.

@@ -160,3 +160,36 @@ Developed as part of a Web Development Internship Task.
 - Tested availability filters.
 - Tested combined filters.
 - Tested invalid input handling using Vitest.
+
+
+## Day 6 – Asynchronous API Integration
+
+### Features
+- Integrated Rick and Morty public REST API.
+- Used Fetch API and async/await.
+- Dynamically rendered character cards.
+- Displayed character images, species, origin and status.
+- Added pagination.
+- Implemented loading, error and empty states.
+- Added retry functionality.
+- Added API response validation.
+- Implemented error logging using console.error().
+
+### Edge Case Testing
+- Empty array input.
+- Very large array (10,000 records).
+- Wrong-type input.
+- Invalid API page input.
+- API server errors.
+- Malformed API responses.
+- Invalid character records.
+
+### Design Decisions
+- Used native Fetch API without additional API libraries.
+- Used React state for asynchronous UI updates.
+- Used reusable API utility functions.
+- Used CSS Grid for responsive character cards.
+- Used try-catch-finally for error and loading management.
+
+### API Reference
+https://rickandmortyapi.com/documentation

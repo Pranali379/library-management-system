@@ -8,6 +8,7 @@ import BookCard from "./components/BookCard";
 import About from "./components/About";
 import Footer from "./components/Footer";
 import Dashboard from "./components/Dashboard";
+import CharacterExplorer from "./components/CharacterExplorer";
 
 import books from "./data/books";
 import { handleError } from "./utils/errorHandler";
@@ -65,10 +66,12 @@ function App() {
     <>
       <Navbar />
 
-      <main>
+<main>
   <Hero />
 
   <Dashboard books={books} />
+
+  <CharacterExplorer />
 
   <Categories onSelectCategory={handleCategorySelect} />
 

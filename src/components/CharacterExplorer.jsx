@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import {
   fetchCharacters,
   validateCharacters,
-} from "../utils/characterApi";
+} from "@/utils/characterApi";
 
 import "./CharacterExplorer.css";
 

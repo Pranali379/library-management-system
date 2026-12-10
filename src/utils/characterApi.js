@@ -1,5 +1,5 @@
 
-const API_URL = "https://rickandmortyapi.com/api/character";
+const API_URL = import.meta.env.VITE_CHARACTER_API_URL;
 
 export async function fetchCharacters(page = 1) {
   try {

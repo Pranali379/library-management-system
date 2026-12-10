@@ -222,3 +222,59 @@ https://rickandmortyapi.com/documentation
 - ESLint: Passed
 - Vitest: 18 tests passed
 - Production Build: Passed
+
+
+
+## Day 7 – Mobile Breakpoint Layouts
+
+### Responsive Design Improvements
+
+Implemented a mobile-first responsive layout across the BookNest Library Management System.
+
+**1. Responsive Navigation and Hero**
+- Added mobile-friendly navigation with a hamburger menu.
+- Improved Hero section layout for mobile, tablet and desktop screens.
+- Adjusted typography, spacing and image sizing.
+
+**2. Responsive Book Catalogue and Categories**
+- Improved card layouts across different screen sizes.
+- Added responsive grid breakpoints.
+- Optimized card spacing and readability on smaller screens.
+
+**3. Character Explorer**
+- Implemented responsive character grids.
+- Adjusted card layouts for mobile, tablet and desktop.
+- Improved pagination button touch targets.
+
+**4. Dashboard**
+- Improved responsive statistics cards.
+- Optimized dashboard controls, filters and book-list layouts.
+- Improved readability on smaller screens.
+
+### Mobile and Touchscreen Optimizations
+- Added touch-friendly button and navigation sizes.
+- Adapted hover effects for touchscreen devices.
+- Added reduced-motion support.
+- Preserved keyboard focus indicators.
+
+### Responsive Breakpoints
+
+| Breakpoint | Layout |
+|---|---|
+| Below 600px | Mobile |
+| 600px and above | Tablet |
+| 900px and above | Desktop |
+| 1200px and above | Wide desktop |
+
+### Design Decisions
+- Followed a mobile-first CSS approach.
+- Used CSS Grid and Flexbox for responsive layouts.
+- Used media queries to adapt component layouts.
+- Used hover and pointer media features for device-specific interactions.
+- Prioritized readability, accessibility and touch usability.
+
+### Validation
+- ESLint checks passed.
+- Vitest unit tests passed.
+- Production build completed successfully.
+- Responsive layouts manually checked at 375px, 425px, 768px, 1024px and 1440px.

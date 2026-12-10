@@ -246,3 +246,36 @@
     padding: 9px;
   }
 }
+
+
+/* Additional responsive and touch improvements */
+
+.stat-card {
+  min-width: 0;
+}
+
+.dashboard-controls input {
+  min-height: 44px;
+}
+
+.dashboard-filters button,
+.dashboard-empty button {
+  min-height: 44px;
+}
+
+.dashboard-book {
+  min-width: 0;
+}
+
+.dashboard-book-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dashboard-filters button:hover {
+    background: white;
+    color: #526176;
+    border-color: #dce3ed;
+  }
+}

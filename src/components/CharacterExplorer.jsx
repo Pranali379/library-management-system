@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
 import {
   fetchCharacters,
@@ -10,33 +10,50 @@ import "./CharacterExplorer.css";
 
 function CharacterExplorer() {
   const [characters, setCharacters] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [page, setPage] = useState(1);
+  const [retryCount, setRetryCount] = useState(0);
+  const [completedRequestKey, setCompletedRequestKey] = useState("");
 
-  const loadCharacters = useCallback(async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      const data = await fetchCharacters(page);
-      const validCharacters = validateCharacters(data);
-
-      setCharacters(validCharacters);
-    } catch (err) {
-      console.error("Character Loading Error:", err);
-      setError(
-        "Unable to load characters. Please try again."
-      );
-      setCharacters([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [page]);
+  const requestKey = `${page}-${retryCount}`;
+  const loading = completedRequestKey !== requestKey;
 
   useEffect(() => {
+    let cancelled = false;
+
+    async function loadCharacters() {
+      try {
+        const data = await fetchCharacters(page);
+        const validCharacters = validateCharacters(data);
+
+        if (!cancelled) {
+          setCharacters(validCharacters);
+          setError("");
+        }
+      } catch (err) {
+        console.error("Character Loading Error:", err);
+
+        if (!cancelled) {
+          setError("Unable to load characters. Please try again.");
+          setCharacters([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setCompletedRequestKey(requestKey);
+        }
+      }
+    }
+
     loadCharacters();
-  }, [loadCharacters]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [page, requestKey]);
+
+  const handleRetry = () => {
+    setRetryCount((current) => current + 1);
+  };
 
   return (
     <section className="character-section" id="explore">
@@ -63,7 +80,7 @@ function CharacterExplorer() {
           <h3>Something went wrong!</h3>
           <p>{error}</p>
 
-          <button type="button" onClick={loadCharacters}>
+          <button type="button" onClick={handleRetry}>
             Try Again
           </button>
         </div>

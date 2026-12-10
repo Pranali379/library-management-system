@@ -193,3 +193,32 @@ Developed as part of a Web Development Internship Task.
 
 ### API Reference
 https://rickandmortyapi.com/documentation
+
+
+## Day 6 – Asynchronous Fetch Operations & CSS Micro-effects
+
+### Features Implemented
+- Integrated the Rick and Morty API to display character information.
+- Added asynchronous API fetching with loading and error states.
+- Implemented pagination and retry functionality.
+- Added animated loading skeletons and smooth book-card entrance transitions.
+- Created custom animated toast notification panels.
+- Added hover effects, button interactions, and smooth CSS transitions.
+- Improved accessibility with status messages and reduced-motion support.
+
+### Input Validation and Testing
+- Added validation for empty, very large, and invalid input values.
+- Handled incorrect data types safely.
+- Added unit tests for search functionality and edge cases.
+- Verified the project using ESLint, Vitest, and production build.
+
+### Design Decisions
+- Used subtle animations to improve the browsing experience.
+- Kept transitions smooth and consistent across components.
+- Added loading indicators to make asynchronous operations clear.
+- Included reduced-motion support for accessibility.
+
+### Quality Checks
+- ESLint: Passed
+- Vitest: 18 tests passed
+- Production Build: Passed

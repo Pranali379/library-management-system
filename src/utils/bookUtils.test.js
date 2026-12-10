@@ -21,6 +21,8 @@ const sampleBooks = [
 ];
 
 describe("BookNest search and filter", () => {
+  // Normal functionality
+
   it("returns all books when search is empty", () => {
     expect(searchBooks(sampleBooks)).toHaveLength(3);
   });
@@ -47,12 +49,74 @@ describe("BookNest search and filter", () => {
     expect(searchBooks(sampleBooks, "unknown")).toHaveLength(0);
   });
 
-  it("handles invalid book entries safely", () => {
-    const books = [...sampleBooks, null, { title: 123, author: "Test" }];
-    expect(searchBooks(books)).toHaveLength(3);
+  it("handles uppercase and lowercase searches", () => {
+    expect(searchBooks(sampleBooks, "ATOMIC")).toHaveLength(1);
   });
 
-  it("throws an error when books is not an array", () => {
-    expect(() => searchBooks(null)).toThrow("Books must be an array");
+  it("handles spaces around search input", () => {
+    expect(searchBooks(sampleBooks, "  atomic  ")).toHaveLength(1);
+  });
+
+  // Empty input edge cases
+
+  it("handles whitespace-only search input", () => {
+    expect(searchBooks(sampleBooks, "   ")).toHaveLength(3);
+  });
+
+  it("handles an empty books array", () => {
+    expect(searchBooks([])).toEqual([]);
+  });
+
+  // Very large input edge cases
+
+  it("handles a search term containing 10,000 characters", () => {
+    const largeSearch = "a".repeat(10000);
+
+    expect(searchBooks(sampleBooks, largeSearch)).toEqual([]);
+  });
+
+  // Wrong-type input edge cases
+
+  it("rejects null search input", () => {
+    expect(() => searchBooks(sampleBooks, null))
+      .toThrow("Search term must be a string");
+  });
+
+  it("rejects numeric search input", () => {
+    expect(() => searchBooks(sampleBooks, 123))
+      .toThrow("Search term must be a string");
+  });
+
+  it("rejects object search input", () => {
+    expect(() => searchBooks(sampleBooks, {}))
+      .toThrow("Search term must be a string");
+  });
+
+  it("rejects array search input", () => {
+    expect(() => searchBooks(sampleBooks, []))
+      .toThrow("Search term must be a string");
+  });
+
+  it("rejects invalid category input", () => {
+    expect(() => searchBooks(sampleBooks, "", 123))
+      .toThrow("Category must be a string");
+  });
+
+  it("rejects non-array books input", () => {
+    expect(() => searchBooks(null))
+      .toThrow("Books must be an array");
+  });
+
+  // Invalid book records
+
+  it("skips invalid book entries safely", () => {
+    const books = [
+      ...sampleBooks,
+      null,
+      { title: 123, author: "Test" },
+      { title: "Missing Author" },
+    ];
+
+    expect(searchBooks(books)).toHaveLength(3);
   });
 });

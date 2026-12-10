@@ -1,5 +1,5 @@
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -9,6 +9,8 @@ import About from "./components/About";
 import Footer from "./components/Footer";
 import Dashboard from "./components/Dashboard";
 import CharacterExplorer from "./components/CharacterExplorer";
+import Toast from "./components/Toast";
+import BookSkeleton from "./components/BookSkeleton";
 
 import books from "./data/books";
 import { handleError } from "./utils/errorHandler";
@@ -19,6 +21,7 @@ import "./App.css";
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [isLoading, setIsLoading] = useState(false);
 
   const categories = [
     "All",
@@ -47,21 +50,46 @@ function App() {
       };
     }
   }, [searchTerm, selectedCategory]);
+const handleCategorySelect = (category) => {
+  setSelectedCategory(category);
+  setSearchTerm("");
 
-  const handleCategorySelect = (category) => {
-    setSelectedCategory(category);
-    setSearchTerm("");
+  showToast(
+    "success",
+    category === "All"
+      ? "Showing all books."
+      : `Showing ${category} books.`
+  );
 
-    document.getElementById("books")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
+  document.getElementById("books")?.scrollIntoView({
+    behavior: "smooth",
+  });
+};
 
-  const clearFilters = () => {
-    setSearchTerm("");
-    setSelectedCategory("All");
-  };
+const clearFilters = () => {
+  setSearchTerm("");
+  setSelectedCategory("All");
 
+  showToast("success", "All filters have been cleared!");
+};
+const [toast, setToast] = useState(null);
+
+const closeToast = useCallback(() => {
+  setToast(null);
+}, []);
+
+const showToast = useCallback((type, message) => {
+  setToast({ type, message });
+}, []);
+
+const handleSearchChange = (value) => {
+  setIsLoading(true);
+  setSearchTerm(value);
+
+  setTimeout(() => {
+    setIsLoading(false);
+  }, 350);
+};
   return (
     <>
       <Navbar />
@@ -94,7 +122,7 @@ function App() {
                 placeholder="Search by book title or author..."
                 value={searchTerm}
                 maxLength={100}
-                onChange={(event) => setSearchTerm(event.target.value)}
+               onChange={(event) => handleSearchChange(event.target.value)}
                 aria-label="Search books by title or author"
               />
             </div>
@@ -109,7 +137,7 @@ function App() {
                       ? "category-button selected"
                       : "category-button"
                   }
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => handleCategorySelect(category)}
                   aria-pressed={selectedCategory === category}
                 >
                   {category}
@@ -128,12 +156,18 @@ function App() {
             <div className="empty-state" role="alert">
               {catalogue.error}
             </div>
-          ) : catalogue.filtered.length > 0 ? (
-            <div className="books-grid">
-              {catalogue.filtered.map((book) => (
-                <BookCard key={book.id} book={book} />
-              ))}
-            </div>
+           ) : isLoading ? (
+  <div className="books-grid" aria-label="Loading books">
+    {Array.from({ length: 6 }).map((_, index) => (
+      <BookSkeleton key={index} />
+    ))}
+  </div>
+) : catalogue.filtered.length > 0 ? (
+  <div className="books-grid">
+    {catalogue.filtered.map((book) => (
+      <BookCard key={book.id} book={book} />
+    ))}
+  </div>
           ) : (
             <div className="empty-state" role="status">
               <h3>No Books Found</h3>
@@ -156,6 +190,8 @@ function App() {
       </main>
 
       <Footer />
+
+<Toast toast={toast} onClose={closeToast} />
     </>
   );
 }

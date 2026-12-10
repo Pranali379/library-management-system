@@ -1,5 +1,5 @@
 
-import { ArrowRight, BookOpen, Search } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import heroImage from "../assets/hero.png";
 
 export default function Hero() {

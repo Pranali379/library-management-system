@@ -1,0 +1,76 @@
+
+.book-skeleton {
+  background: #fff;
+  border: 1px solid #eee9df;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #eee9df 25%,
+    #f8f5ef 50%,
+    #eee9df 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerEffect 1.5s infinite linear;
+}
+
+.skeleton-cover {
+  height: 230px;
+}
+
+.skeleton-details {
+  padding: 22px;
+}
+
+.skeleton-category {
+  width: 85px;
+  height: 22px;
+  border-radius: 20px;
+}
+
+.skeleton-title {
+  width: 75%;
+  height: 23px;
+  margin-top: 18px;
+  border-radius: 5px;
+}
+
+.skeleton-author {
+  width: 45%;
+  height: 14px;
+  margin-top: 12px;
+  border-radius: 5px;
+}
+
+.skeleton-description {
+  width: 100%;
+  height: 38px;
+  margin-top: 18px;
+  border-radius: 5px;
+}
+
+.skeleton-link {
+  width: 100px;
+  height: 16px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+@keyframes shimmerEffect {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}

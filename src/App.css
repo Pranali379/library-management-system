@@ -871,3 +871,236 @@
   background: #1d382b;
 }
 
+
+/* ==============================
+   DAY 6 - MICRO INTERACTIONS
+============================== */
+
+.books-grid .book-card {
+  animation: bookEntrance 0.55s ease both;
+}
+
+/* Staggered card appearance */
+
+.books-grid .book-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.books-grid .book-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.books-grid .book-card:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.books-grid .book-card:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.books-grid .book-card:nth-child(5) {
+  animation-delay: 0.33s;
+}
+
+.books-grid .book-card:nth-child(6) {
+  animation-delay: 0.40s;
+}
+
+@keyframes bookEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .books-grid .book-card {
+    animation: none;
+  }
+}
+
+
+/* ==================================
+   DAY 6 - ADVANCED MICRO INTERACTIONS
+================================== */
+
+/* 1. Book Card Interaction */
+
+.book-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  border-color: #d8c2a8;
+  box-shadow: 0 16px 35px rgba(25, 59, 53, 0.13);
+}
+
+/* 2. Book Cover Zoom */
+
+.book-cover {
+  overflow: hidden;
+}
+
+.book-cover img {
+  transition: transform 0.5s ease;
+}
+
+.book-card:hover .book-cover img {
+  transform: scale(1.07);
+}
+
+/* 3. Button Press Animation */
+
+button,
+.primary-button,
+.secondary-button,
+.about-button,
+.book-link {
+  transition:
+    transform 0.2s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+button:active,
+.primary-button:active,
+.secondary-button:active,
+.about-button:active {
+  transform: scale(0.96);
+}
+
+/* 4. Category Filter Animation */
+
+.category-button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.category-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(25, 59, 53, 0.12);
+}
+
+.category-button.selected {
+  box-shadow: 0 5px 12px rgba(25, 59, 53, 0.15);
+}
+
+/* 5. Search Input Focus Animation */
+
+.search-container {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.search-container:focus-within {
+  transform: translateY(-2px);
+  border-color: #c17b45;
+  box-shadow: 0 5px 18px rgba(193, 123, 69, 0.15);
+}
+
+.search-container input {
+  transition: color 0.2s ease;
+}
+
+/* 6. Book Link Interaction */
+
+.book-link {
+  position: relative;
+}
+
+.book-link:hover {
+  color: #c17b45;
+  letter-spacing: 0.3px;
+}
+
+/* 7. Category Card Interaction */
+
+.category-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-7px) scale(1.01);
+  border-color: #c17b45;
+  box-shadow: 0 12px 28px rgba(25, 59, 53, 0.12);
+}
+
+/* 8. Navbar Link Interaction */
+
+.nav-links a {
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: #c17b45;
+}
+
+/* 9. Image Interaction */
+
+.hero-image,
+.about-image img {
+  transition: transform 0.45s ease;
+}
+
+.hero-image:hover,
+.about-image img:hover {
+  transform: scale(1.025);
+}
+
+/* 10. Keyboard Accessibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #c17b45;
+  outline-offset: 4px;
+}
+
+/* 11. Reduced Motion Support */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth catalogue updates */
+
+.books-grid {
+  animation: catalogueFade 0.4s ease;
+}
+
+@keyframes catalogueFade {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

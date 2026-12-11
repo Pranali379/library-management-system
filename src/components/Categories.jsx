@@ -5,7 +5,7 @@ import {
   Wallet,
   Brain,
   Target,
-  Heart
+  Heart,
 } from "lucide-react";
 
 const categories = [
@@ -19,23 +19,36 @@ const categories = [
 
 export default function Categories({ onSelectCategory }) {
   return (
-    <section className="categories-section" id="categories">
+    <section
+      className="categories-section"
+      id="categories"
+      aria-labelledby="categories-heading"
+    >
       <div className="section-heading">
         <span className="section-tag">BROWSE BY INTEREST</span>
-        <h2>Explore Categories</h2>
+
+        <h2 id="categories-heading">Explore Categories</h2>
+
         <p>Find books that match your interests and curiosity.</p>
       </div>
 
-      <div className="categories-grid">
+      <div
+        className="categories-grid"
+        role="group"
+        aria-label="Browse books by category"
+      >
         {categories.map(({ name, icon: Icon, description }) => (
           <button
             type="button"
             className="category-card"
             key={name}
             onClick={() => onSelectCategory(name)}
+            aria-label={`${name}: ${description}`}
           >
-            <Icon size={30} />
+            <Icon size={30} aria-hidden="true" focusable="false" />
+
             <h3>{name}</h3>
+
             <p>{description}</p>
           </button>
         ))}

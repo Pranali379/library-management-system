@@ -279,3 +279,34 @@
     border-color: #dce3ed;
   }
 }
+
+
+/* Accessibility: Improved dashboard text contrast */
+
+.dashboard-heading > p,
+.dashboard-list-heading p,
+.stat-card p,
+.dashboard-book-info p,
+.dashboard-empty {
+  color: #4b5563;
+}
+
+.book-count {
+  color: #245ca8;
+}
+
+.dashboard-book-info > span {
+  color: #526176;
+}
+
+.book-status.available {
+  color: #12623d;
+}
+
+.book-status.issued {
+  color: #754500;
+}
+
+.book-status.overdue {
+  color: #a52a2a;
+}

@@ -145,11 +145,42 @@ function App() {
     });
   };
 
+  const handleTabKeyDown = (event, index) => {
+    let nextIndex;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % categories.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex =
+        (index - 1 + categories.length) % categories.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = categories.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+
+    const nextCategory = categories[nextIndex];
+
+    handleCategorySelect(nextCategory);
+
+    document
+      .getElementById(`category-tab-${nextIndex}`)
+      ?.focus();
+  };
+
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <Hero />
 
         <Dashboard books={books} />
@@ -158,11 +189,17 @@ function App() {
 
         <Categories onSelectCategory={handleCategorySelect} />
 
-        <section className="catalogue-section" id="books">
+        <section
+          className="catalogue-section"
+          id="books"
+          aria-labelledby="catalogue-heading"
+        >
           <div className="section-heading">
             <span className="section-tag">OUR COLLECTION</span>
 
-            <h2>Explore Our Library</h2>
+            <h2 id="catalogue-heading">
+              Explore Our Library
+            </h2>
 
             <p>
               Find your next favourite book from our
@@ -184,18 +221,31 @@ function App() {
               />
             </div>
 
-            <div className="category-filters">
-              {categories.map((category) => (
+            <div
+              className="category-filters"
+              role="tablist"
+              aria-label="Filter books by category"
+            >
+              {categories.map((category, index) => (
                 <button
                   key={category}
+                  id={`category-tab-${index}`}
                   type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === category}
+                  aria-controls="book-results"
+                  tabIndex={
+                    selectedCategory === category ? 0 : -1
+                  }
                   className={
                     selectedCategory === category
                       ? "category-button selected"
                       : "category-button"
                   }
                   onClick={() => handleCategorySelect(category)}
-                  aria-pressed={selectedCategory === category}
+                  onKeyDown={(event) =>
+                    handleTabKeyDown(event, index)
+                  }
                 >
                   {category}
                 </button>
@@ -203,52 +253,65 @@ function App() {
             </div>
           </div>
 
-          <div className="catalogue-info">
-            <p aria-live="polite">
+          <div className="catalogue-info" aria-live="polite">
+            <p>
               Showing {catalogue.filtered.length} books
             </p>
+
             <p>
               Bookmarks: {bookmarks.length}
             </p>
           </div>
 
-          {catalogue.error ? (
-            <div className="empty-state" role="alert">
-              {catalogue.error}
-            </div>
-          ) : isLoading ? (
-            <div className="books-grid" aria-label="Loading books">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <BookSkeleton key={index} />
-              ))}
-            </div>
-          ) : catalogue.filtered.length > 0 ? (
-            <div className="books-grid">
-              {catalogue.filtered.map((book) => (
-                <BookCard
-                  key={book.id}
-                  book={book}
-                  isBookmarked={bookmarks.includes(book.id)}
-                  onToggleBookmark={toggleBookmark}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state" role="status">
-              <h3>No Books Found</h3>
-
-              <p>
-                Try another title, author or category.
-              </p>
-
-              <button
-                className="reset-button"
-                onClick={clearFilters}
+          <div
+            id="book-results"
+            role="tabpanel"
+            aria-labelledby={`category-tab-${categories.indexOf(selectedCategory)}`}
+            tabIndex={0}
+          >
+            {catalogue.error ? (
+              <div className="empty-state" role="alert">
+                {catalogue.error}
+              </div>
+            ) : isLoading ? (
+              <div
+                className="books-grid"
+                aria-label="Loading books"
+                aria-busy="true"
               >
-                Clear Filters
-              </button>
-            </div>
-          )}
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <BookSkeleton key={index} />
+                ))}
+              </div>
+            ) : catalogue.filtered.length > 0 ? (
+              <div className="books-grid">
+                {catalogue.filtered.map((book) => (
+                  <BookCard
+                    key={book.id}
+                    book={book}
+                    isBookmarked={bookmarks.includes(book.id)}
+                    onToggleBookmark={toggleBookmark}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="empty-state" role="status">
+                <h3>No Books Found</h3>
+
+                <p>
+                  Try another title, author or category.
+                </p>
+
+                <button
+                  className="reset-button"
+                  type="button"
+                  onClick={clearFilters}
+                >
+                  Clear Filters
+                </button>
+              </div>
+            )}
+          </div>
         </section>
 
         <About />

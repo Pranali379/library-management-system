@@ -696,7 +696,7 @@
 }
 
 .category-card p {
-  color: #788078;
+  color: #5f665f;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -1309,4 +1309,66 @@ input:focus-visible {
 .bookmark-button:focus-visible {
   outline: 3px solid #c17b45;
   outline-offset: 3px;
+}
+
+
+/* Accessibility: Improved text contrast */
+
+/* Hero section */
+.hero-tag {
+  color: #75421f;
+}
+
+.hero-content > p,
+.hero-stats p {
+  color: #4b554d;
+}
+
+/* Section labels and descriptions */
+.section-tag {
+  color: #75421f;
+}
+
+.section-heading p {
+  color: #4b554d;
+}
+
+/* Search and category filters */
+.search-container input::placeholder {
+  color: #59645b;
+}
+
+.category-button {
+  color: #46534a;
+}
+
+/* Catalogue information */
+.catalogue-info,
+.book-description,
+.empty-state {
+  color: #4b554d;
+}
+
+/* Book labels */
+.book-category {
+  color: #75421f;
+}
+
+.book-author {
+  color: #66503d;
+}
+
+/* About section */
+.about-content > p {
+  color: #4b554d;
+}
+
+
+/* Accessibility: Hero statistic styling */
+
+.hero-stat-number {
+  color: #193b35;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 5px;
 }

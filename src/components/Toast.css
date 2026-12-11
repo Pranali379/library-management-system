@@ -104,3 +104,19 @@
     animation: none;
   }
 }
+
+
+/* Accessibility: Improved toast text contrast */
+
+.toast-content p,
+.toast-close {
+  color: #4b554d;
+}
+
+.toast-warning .toast-icon {
+  color: #75421f;
+}
+
+.toast-error .toast-icon {
+  color: #a52a2a;
+}

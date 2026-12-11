@@ -167,3 +167,24 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   }
 }
+
+
+/* Accessibility: Improved character text contrast */
+
+.character-heading p,
+.character-card-info p,
+.character-empty {
+  color: #4b5563;
+}
+
+.character-status.alive {
+  color: #12623d;
+}
+
+.character-status.dead {
+  color: #a52a2a;
+}
+
+.character-status.unknown {
+  color: #754500;
+}

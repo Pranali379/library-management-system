@@ -10,7 +10,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <a href="#home" className="logo" onClick={closeMenu}>
-        <BookOpen size={28} />
+        <BookOpen size={28} aria-hidden="true" />
         <span>BookNest</span>
       </a>
 
@@ -21,7 +21,11 @@ export default function Navbar() {
         aria-expanded={menuOpen}
         aria-controls="main-navigation"
       >
-        {menuOpen ? <X size={25} /> : <Menu size={25} />}
+        {menuOpen ? (
+  <X size={25} aria-hidden="true" />
+) : (
+  <Menu size={25} aria-hidden="true" />
+)}
       </button>
 
       <nav

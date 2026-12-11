@@ -7,7 +7,7 @@ export default function Hero() {
     <section className="hero-section" id="home">
       <div className="hero-content">
         <span className="hero-tag">
-          <BookOpen size={16} />
+          <BookOpen size={16} aria-hidden="true" />
           YOUR DIGITAL LIBRARY
         </span>
 
@@ -25,7 +25,7 @@ export default function Hero() {
         <div className="hero-actions">
           <a href="#books" className="primary-button">
             Explore Books
-            <ArrowRight size={18} />
+            <ArrowRight size={18} aria-hidden="true" />
           </a>
 
           <a href="#about" className="secondary-button">
@@ -35,17 +35,17 @@ export default function Hero() {
 
         <div className="hero-stats">
           <div>
-            <h3>500+</h3>
+            <p className="hero-stat-number">500+</p>
             <p>Books Available</p>
           </div>
 
           <div>
-            <h3>20+</h3>
+            <p className="hero-stat-number">20+</p>
             <p>Categories</p>
           </div>
 
           <div>
-            <h3>100%</h3>
+            <p className="hero-stat-number">100%</p>
             <p>Free to Explore</p>
           </div>
         </div>

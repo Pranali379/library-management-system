@@ -1280,3 +1280,33 @@ input:focus-visible {
     opacity: 1;
   }
 }
+
+
+/* Day 8 - Bookmark Feature */
+
+.bookmark-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  border: 1px solid #193b35;
+  border-radius: 7px;
+  background: transparent;
+  color: #193b35;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.bookmark-button:hover {
+  background: #193b35;
+  color: white;
+}
+
+.bookmark-button:focus-visible {
+  outline: 3px solid #c17b45;
+  outline-offset: 3px;
+}

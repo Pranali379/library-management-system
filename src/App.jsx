@@ -1,5 +1,5 @@
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -16,21 +16,56 @@ import books from "./data/books";
 import { handleError } from "./utils/errorHandler";
 import { searchBooks } from "./utils/bookUtils";
 
+import {
+  getSearchPreference,
+  getCategoryPreference,
+  getBookmarks,
+  saveSearchPreference,
+  saveCategoryPreference,
+  saveBookmarks,
+  startLibrarySession,
+} from "./utils/storage";
+
 import "./App.css";
 
-function App() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [isLoading, setIsLoading] = useState(false);
+const categories = [
+  "All",
+  ...new Set(
+    books
+      .filter((book) => book && typeof book.category === "string")
+      .map((book) => book.category)
+  ),
+];
 
-  const categories = [
-    "All",
-    ...new Set(
-      books
-        .filter((book) => book && typeof book.category === "string")
-        .map((book) => book.category)
-    ),
-  ];
+function App() {
+  const [searchTerm, setSearchTerm] = useState(getSearchPreference);
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => getCategoryPreference(categories)
+  );
+
+  const [bookmarks, setBookmarks] = useState(getBookmarks);
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  // Persist user preferences
+  useEffect(() => {
+    saveSearchPreference(searchTerm);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    saveCategoryPreference(selectedCategory);
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    saveBookmarks(bookmarks);
+  }, [bookmarks]);
+
+  // Start temporary browser session
+  useEffect(() => {
+    startLibrarySession();
+  }, []);
 
   const catalogue = useMemo(() => {
     try {
@@ -50,58 +85,78 @@ function App() {
       };
     }
   }, [searchTerm, selectedCategory]);
-const handleCategorySelect = (category) => {
-  setSelectedCategory(category);
-  setSearchTerm("");
 
-  showToast(
-    "success",
-    category === "All"
-      ? "Showing all books."
-      : `Showing ${category} books.`
-  );
+  const closeToast = useCallback(() => {
+    setToast(null);
+  }, []);
 
-  document.getElementById("books")?.scrollIntoView({
-    behavior: "smooth",
-  });
-};
+  const showToast = useCallback((type, message) => {
+    setToast({ type, message });
+  }, []);
 
-const clearFilters = () => {
-  setSearchTerm("");
-  setSelectedCategory("All");
+  const handleCategorySelect = (category) => {
+    setSelectedCategory(category);
+    setSearchTerm("");
 
-  showToast("success", "All filters have been cleared!");
-};
-const [toast, setToast] = useState(null);
+    showToast(
+      "success",
+      category === "All"
+        ? "Showing all books."
+        : `Showing ${category} books.`
+    );
 
-const closeToast = useCallback(() => {
-  setToast(null);
-}, []);
+    document.getElementById("books")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
 
-const showToast = useCallback((type, message) => {
-  setToast({ type, message });
-}, []);
+  const clearFilters = () => {
+    setSearchTerm("");
+    setSelectedCategory("All");
 
-const handleSearchChange = (value) => {
-  setIsLoading(true);
-  setSearchTerm(value);
+    showToast("success", "All filters have been cleared!");
+  };
 
-  setTimeout(() => {
-    setIsLoading(false);
-  }, 350);
-};
+  const handleSearchChange = (value) => {
+    setIsLoading(true);
+    setSearchTerm(value);
+
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 350);
+  };
+
+  const toggleBookmark = (bookId) => {
+    setBookmarks((previous) => {
+      const isBookmarked = previous.includes(bookId);
+
+      const updated = isBookmarked
+        ? previous.filter((id) => id !== bookId)
+        : [...previous, bookId];
+
+      showToast(
+        "success",
+        isBookmarked
+          ? "Book removed from bookmarks."
+          : "Book added to bookmarks."
+      );
+
+      return updated;
+    });
+  };
+
   return (
     <>
       <Navbar />
 
-<main>
-  <Hero />
+      <main>
+        <Hero />
 
-  <Dashboard books={books} />
+        <Dashboard books={books} />
 
-  <CharacterExplorer />
+        <CharacterExplorer />
 
-  <Categories onSelectCategory={handleCategorySelect} />
+        <Categories onSelectCategory={handleCategorySelect} />
 
         <section className="catalogue-section" id="books">
           <div className="section-heading">
@@ -122,7 +177,9 @@ const handleSearchChange = (value) => {
                 placeholder="Search by book title or author..."
                 value={searchTerm}
                 maxLength={100}
-               onChange={(event) => handleSearchChange(event.target.value)}
+                onChange={(event) =>
+                  handleSearchChange(event.target.value)
+                }
                 aria-label="Search books by title or author"
               />
             </div>
@@ -150,24 +207,32 @@ const handleSearchChange = (value) => {
             <p aria-live="polite">
               Showing {catalogue.filtered.length} books
             </p>
+            <p>
+              Bookmarks: {bookmarks.length}
+            </p>
           </div>
 
           {catalogue.error ? (
             <div className="empty-state" role="alert">
               {catalogue.error}
             </div>
-           ) : isLoading ? (
-  <div className="books-grid" aria-label="Loading books">
-    {Array.from({ length: 6 }).map((_, index) => (
-      <BookSkeleton key={index} />
-    ))}
-  </div>
-) : catalogue.filtered.length > 0 ? (
-  <div className="books-grid">
-    {catalogue.filtered.map((book) => (
-      <BookCard key={book.id} book={book} />
-    ))}
-  </div>
+          ) : isLoading ? (
+            <div className="books-grid" aria-label="Loading books">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <BookSkeleton key={index} />
+              ))}
+            </div>
+          ) : catalogue.filtered.length > 0 ? (
+            <div className="books-grid">
+              {catalogue.filtered.map((book) => (
+                <BookCard
+                  key={book.id}
+                  book={book}
+                  isBookmarked={bookmarks.includes(book.id)}
+                  onToggleBookmark={toggleBookmark}
+                />
+              ))}
+            </div>
           ) : (
             <div className="empty-state" role="status">
               <h3>No Books Found</h3>
@@ -191,7 +256,7 @@ const handleSearchChange = (value) => {
 
       <Footer />
 
-<Toast toast={toast} onClose={closeToast} />
+      <Toast toast={toast} onClose={closeToast} />
     </>
   );
 }

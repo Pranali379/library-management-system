@@ -1,7 +1,11 @@
 
-import { BookOpen } from "lucide-react";
+import { BookOpen, Bookmark } from "lucide-react";
 
-export default function BookCard({ book }) {
+export default function BookCard({
+  book,
+  isBookmarked = false,
+  onToggleBookmark,
+}) {
   return (
     <article className="book-card">
       <div className="book-cover">
@@ -33,6 +37,21 @@ export default function BookCard({ book }) {
         <p className="book-description">
           {book.description}
         </p>
+
+        <button
+          type="button"
+          className="bookmark-button"
+          onClick={() => onToggleBookmark?.(book.id)}
+          aria-pressed={isBookmarked}
+          aria-label={
+            isBookmarked
+              ? `Remove ${book.title} from bookmarks`
+              : `Bookmark ${book.title}`
+          }
+        >
+          <Bookmark size={17} fill={isBookmarked ? "currentColor" : "none"} />
+          {isBookmarked ? "Bookmarked" : "Add Bookmark"}
+        </button>
 
         <a href="#contact" className="book-link">
           Learn More →
